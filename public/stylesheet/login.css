@@ -1,0 +1,643 @@
+
+/* ─────────────────────────────────────────
+   1. RESET & BASE
+───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+  /* Light blue-grey page background */
+  background-color: #dce8f5;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 15px;
+  color: #1a1a2e;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ─────────────────────────────────────────
+   2. TOP NAVIGATION BAR
+───────────────────────────────────────── */
+#main-nav {
+  background-color: #1e53b2;          /* bright blue */
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+#main-nav h1 {
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  
+}
+
+/* Logout button inside nav */
+.nav-btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+.nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.35); /* darken on hover */
+}
+
+.screen {
+  display: none;    /* hidden by default */
+}
+
+.screen.active {
+  display: block;   /* shown by JavaScript */
+  animation: pageIn 0.32s ease both;
+}
+
+/* Login screen is flex (not block) when active */
+#login-screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 68px);
+  padding: 40px 16px;
+  gap: 14px;
+}
+
+/* Dashboard is hidden by default — shown by JS */
+#dashboard {
+  display: none;
+  padding: 36px 16px 52px;
+}
+#dashboard.active {
+  display: block;
+  animation: pageIn 0.32s ease both;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ─────────────────────────────────────────
+   4. CARD  (shared floating white panel)
+───────────────────────────────────────── */
+.card {
+  background-color: #ffffff;
+  border-radius: 8px;                         /* student spec: 8px */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.10); /* light floating shadow */
+}
+
+
+/* ─────────────────────────────────────────
+   5. BUTTONS
+───────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 6px;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* Primary — bright blue */
+.btn-primary {
+  background-color: #1e53b2;
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background-color: #163e8a;   /* darkened */
+  transform: translateY(-1px);
+}
+
+/* Success / Complete — soft green */
+.btn-success {
+  background-color: #4caf50;
+  color: #ffffff;
+}
+.btn-success:hover {
+  background-color: #388e3c;   /* darkened */
+  transform: translateY(-1px);
+}
+
+/* Danger / Delete — red */
+.btn-danger {
+  background-color: #f44336;
+  color: #ffffff;
+}
+.btn-danger:hover {
+  background-color: #c62828;   /* darkened */
+  transform: translateY(-1px);
+}
+
+/* Ghost — neutral outlined */
+.btn-ghost {
+  background-color: transparent;
+  color: #6b7a99;
+  border: 1.5px solid #dde3f0;
+}
+.btn-ghost:hover {
+  background-color: #f0f2f5;
+  color: #1a1a2e;
+}
+
+/* Full-width variant (Login button) */
+.btn-full {
+  width: 100%;
+  padding: 13px;
+  font-size: 0.96rem;
+  border-radius: 8px;
+  margin-top: 6px;
+}
+
+
+/* ─────────────────────────────────────────
+   6. FORM ELEMENTS
+───────────────────────────────────────── */
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #1a1a2e;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid #ccd5e8;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: #1a1a2e;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aab2c8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #1e53b2;
+  box-shadow: 0 0 0 3px rgba(30, 83, 178, 0.12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+/* Custom dropdown arrow */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7a99' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+
+/* ─────────────────────────────────────────
+   7. UTILITY
+───────────────────────────────────────── */
+.hidden {
+  display: none !important;
+}
+
+
+/* ─────────────────────────────────────────
+   8. LOGIN SCREEN
+───────────────────────────────────────── */
+
+/* "Login Page" green label badge */
+.screen-label {
+  background-color: #4caf50;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 9px 20px;
+  border-radius: 8px;
+  /* Align to the left edge of the card below it */
+  align-self: flex-start;
+  margin-left: calc(50% - 192px);
+}
+
+/* White floating login card */
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 36px 32px 30px;
+}
+
+/* "Login" heading inside card */
+.login-title {
+  color: #1e53b2;
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+/* Sign up hint text */
+.signup-text {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.82rem;
+  color: #6b7a99;
+}
+.signup-text a {
+  color: #1e53b2;
+  font-weight: 600;
+  text-decoration: none;
+}
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+
+/* ─────────────────────────────────────────
+   9. DASHBOARD SCREEN
+───────────────────────────────────────── */
+.dashboard-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Dashboard card: blue header + white body */
+.dashboard-card {
+  overflow: hidden; /* clip blue header's border-radius */
+}
+
+.dashboard-header {
+  background-color: #1e53b2;    /* bright blue */
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-title {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Flex column body — pending + completed stacked */
+.dashboard-body {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Section headings: "Pending Tasks", "Completed Tasks" */
+.section-heading {
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e8f5;
+  margin-bottom: 4px;
+}
+
+/* Task list — no bullets */
+.task-list {
+  list-style: none;
+}
+
+/* Single task row */
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eef1f8;
+  animation: pageIn 0.26s ease both;
+}
+.task-item:last-child {
+  border-bottom: none;
+}
+
+/* Left side: dot + name + due date */
+.task-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #1e53b2;   /* blue for pending */
+  flex-shrink: 0;
+}
+.task-dot.completed {
+  background-color: #4caf50;   /* green for completed */
+}
+
+.task-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.task-sep {
+  color: #aab2c8;
+  font-size: 0.78rem;
+}
+
+.task-due {
+  font-size: 0.78rem;
+  color: #6b7a99;
+  font-weight: 500;
+}
+
+/* Right side: action buttons */
+.task-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+/* Strike-through completed task names */
+.task-item.is-completed .task-name {
+  color: #6b7a99;
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+/* Empty list message */
+.empty-state {
+  text-align: center;
+  color: #aab2c8;
+  font-size: 0.84rem;
+  padding: 16px 0;
+}
+
+
+/* ─────────────────────────────────────────
+   10. MODALS
+   
+   Both modals are display:none by default.
+   JavaScript adds .active to show them.
+───────────────────────────────────────── */
+
+/* Backdrop overlay — hidden by default */
+.modal-overlay {
+  display: none;   /* HIDDEN — JS adds .active to show */
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(10, 20, 50, 0.40);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Show when JS adds .active */
+.modal-overlay.active {
+  display: flex;
+  animation: backdropIn 0.2s ease both;
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* White floating modal card */
+.modal-box {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  max-width: 450px;
+  max-height: 92vh;
+  overflow-y: auto;
+  animation: modalIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.88) translateY(18px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Blue modal header bar */
+.modal-header {
+  background-color: #1e53b2;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 8px 8px 0 0;
+}
+
+.modal-header h3 {
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+/* ✕ close button in modal header */
+.modal-close-btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+.modal-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.35); /* darken */
+}
+
+/* Modal form area */
+.modal-body {
+  padding: 22px 22px 8px;
+}
+
+/* Modal action buttons row */
+.modal-footer {
+  padding: 14px 22px 22px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Detail rows inside Edit Task modal */
+.detail-list {
+  list-style: none;
+}
+
+.detail-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 11px 0;
+  border-bottom: 1px solid #eef1f8;
+  font-size: 0.88rem;
+}
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row dt {
+  font-weight: 700;
+  min-width: 80px;
+  color: #1a1a2e;
+  flex-shrink: 0;
+}
+
+.detail-row dd {
+  color: #6b7a99;
+  font-weight: 500;
+}
+
+
+/* ─────────────────────────────────────────
+   11. TOAST NOTIFICATION
+───────────────────────────────────────── */
+#toast {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  z-index: 999;
+  background-color: #1a2540;
+  color: #ffffff;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+  pointer-events: none;
+  max-width: 300px;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ─────────────────────────────────────────
+   12. RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 560px) {
+  /* Re-align the "Login Page" badge on small screens */
+  .screen-label {
+    margin-left: 0;
+    align-self: center;
+  }
+
+  /* Stack dashboard header vertically */
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Stack task rows vertically */
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Stretch modal buttons full width */
+  .modal-footer {
+    justify-content: stretch;
+  }
+  .modal-footer .btn {
+    flex: 1;
+  }
+
+  /* Tighter login card padding */
+  .login-card {
+    padding: 26px 18px;
+  }
+
+  #main-nav {
+    padding: 15px 18px;
+  }
+
+  #main-nav h1 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 400px) {
+  /* Full-width task action buttons on very small screens */
+  .task-actions {
+    width: 100%;
+  }
+  .task-actions .btn {
+    flex: 1;
+  }
+}

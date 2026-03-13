@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add New Assignment</title>
+
+  <!-- static css -->
+  <link rel="stylesheet" href="/stylesheet/add-assignment.css" />
+</head>
+
+<body>
+
+<!-- =============================================
+     PAGE WRAPPER
+============================================= -->
+<div id="page-wrapper">
+
+  <!-- =============================================
+       ADD ASSIGNMENT PANEL
+  ============================================= -->
+  <div id="add-panel">
+
+    <h2 id="panel-title">Add New Assignment</h2>
+
+    <!-- FORM -->
+    <form id="assignment-form" action="/assignment/create" method="POST" novalidate>
+
+      <!-- Title -->
+      <div class="field-group">
+        <label for="input-title">Title:</label>
+
+        <input
+          type="text"
+          id="input-title"
+          name="title"
+          placeholder="Java Project"
+        />
+
+        <span class="field-error hidden" id="error-title">
+          Please enter a title.
+        </span>
+      </div>
+
+
+      <!-- Subject -->
+      <div class="field-group">
+        <label for="input-subject">Subject:</label>
+
+        <div class="select-wrapper">
+          <select id="input-subject" name="subject">
+
+            <option value="">Select subject</option>
+
+            <option value="Java">Java</option>
+            <option value="DBMS">DBMS</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Python">Python</option>
+            <option value="Data Structures">Data Structures</option>
+            <option value="Operating Systems">Operating Systems</option>
+            <option value="Other">Other</option>
+
+          </select>
+        </div>
+
+        <span class="field-error hidden" id="error-subject">
+          Please select a subject.
+        </span>
+
+      </div>
+
+
+      <!-- Due Date -->
+      <div class="field-group">
+
+        <label for="input-due">Due Date:</label>
+
+        <input
+          type="date"
+          id="input-due"
+          name="due"
+        />
+
+        <span class="field-error hidden" id="error-due">
+          Please select a due date.
+        </span>
+
+      </div>
+
+
+      <!-- Details -->
+      <div class="field-group">
+
+        <label for="input-details" class="sr-only">
+          Task Details
+        </label>
+
+        <textarea
+          id="input-details"
+          name="details"
+          placeholder="Enter task details..."
+          rows="4"
+        ></textarea>
+
+      </div>
+
+
+      <!-- Save button -->
+      <button type="submit" id="save-btn" class="btn-save">
+        Save Assignment
+      </button>
+
+    </form>
+
+  </div>
+
+
+  <!-- Success message -->
+  <div id="success-msg" class="hidden">
+    ✓ Assignment saved successfully!
+  </div>
+
+</div>
+
+
+<!-- static js -->
+<script src="/javascript/add-assignment.js"></script>
+
+</body>
+</html>

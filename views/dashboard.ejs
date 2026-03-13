@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Assignment Manager — Dashboard</title>
+
+  <link rel="stylesheet" href="/stylesheet/dashboard.css" />
+</head>
+
+<body>
+
+<!-- =============================================
+     TOP NAVIGATION BAR
+============================================= -->
+<header id="top-nav">
+</header>
+
+
+<!-- =============================================
+     DASHBOARD CONTAINER
+============================================= -->
+<main id="dashboard-container">
+
+<div id="dashboard-card">
+
+<!-- Blue header -->
+<div id="dashboard-header">
+
+<div id="header-left">
+
+<svg id="user-icon"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true">
+
+<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+<circle cx="12" cy="7" r="4"/>
+
+</svg>
+
+<h2 id="dashboard-title">Your Dashboard</h2>
+
+</div>
+
+<button  id="add-btn" class="btn btn-green btn-pill">
+     + Add New Assignment
+</button>
+
+</div>
+
+
+<!-- Dashboard Body -->
+<div id="dashboard-body">
+
+<!-- Pending Tasks -->
+<section id="pending-section" class="task-section">
+
+<h3 class="section-title">Pending Tasks</h3>
+
+<ul id="pending-list" aria-label="Pending tasks">
+   <% student.Assignment.forEach(function(assignment){ %> 
+      <% if(assignment.status === "pending") { %>
+          <li class="task-item">
+               <div class="task-left">
+                    <span class="task-arrow"></span>
+                    <span class="task-name"><%= assignment.title %> </span>
+                    <span class="task-date">&nbsp;&bull; Due : <%=new Date(assignment.deadline).toLocaleDateString("en-GB", {day: "numeric",month: "short"}) %> </span>
+               </div>
+               <div class="task-buttons">
+                   <a href="/assignment/edit/<%= assignment._id %>" class="btn btn-blue">Edit</a>
+                   <form action="/assignment/complete/<%= assignment._id %>" method="POST" style="display:inline;">
+                    <button class="btn btn-green">Mark as Complete</button>
+                    </form>
+               </div>
+          </li>
+     <% } %>
+<% }) %>
+
+</ul>
+
+</section>
+
+
+<!-- Completed Tasks -->
+<section id="completed-section" class="task-section task-section--done">
+
+<h3 class="section-title">Completed Tasks</h3>
+
+<ul id="completed-list" aria-label="Completed tasks">
+     <% student.Assignment.forEach(function(assignment){ %> 
+      <% if(assignment.status === "completed") { %>
+     <li class="task-item task-item--done" data-id="<%= assignment._id %>">
+     <div class="task-left">
+          <span class="task-arrow task-arrow--green"></span>
+          <span class="task-name"><%= assignment.title %></span>
+     </div>
+     </li> 
+
+<% } %>
+<% }) %>
+</ul>
+
+</section>
+
+</div>
+
+</div>
+
+</main>
+
+
+<!-- Toast -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- <script src="/javascript/dashboard.js"></script> -->
+
+</body>
+<script>
+     document.getElementById("add-btn").addEventListener("click", () => {
+  window.location.href = "/assignment";
+});
+</script>
+</html>

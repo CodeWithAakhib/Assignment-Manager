@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Assignment</title>
+<link rel="stylesheet" href="/stylesheet/edit-task.css">
+</head>
+
+<body>
+
+<div id="page-wrapper">
+
+<div id="panel-badge">Edit Task</div>
+
+<div id="edit-panel">
+
+<!-- FORM FOR UPDATE -->
+<form action="/assignment/update/<%= assignment._id %>" method="POST" id="update-form">
+
+<dl id="task-details">
+
+<div class="detail-row">
+<dt class="detail-label">Title:</dt>
+<dd class="detail-value">
+<input type="text" name="title" value="<%= assignment.title %>" required>
+</dd>
+</div>
+
+<div class="detail-row">
+<dt class="detail-label">Subject:</dt>
+<dd class="detail-value">
+<input type="text" name="subject" value="<%= assignment.subject %>" required>
+</dd>
+</div>
+
+<div class="detail-row">
+<dt class="detail-label">Due Date:</dt>
+<dd class="detail-value">
+<input 
+type="date"
+name="deadline"
+value="<%= assignment.deadline.toISOString().split('T')[0] %>"
+required>
+</dd>
+</div>
+
+</dl>
+
+</form>
+
+<!-- BUTTON AREA -->
+<div id="action-buttons">
+
+<form action="/assignment/update/<%= assignment._id %>" method="POST" class="action-form">
+<input type="hidden" name="title" value="<%= assignment.title %>">
+<input type="hidden" name="subject" value="<%= assignment.subject %>">
+<input type="hidden" name="deadline" value="<%= assignment.deadline.toISOString().split('T')[0] %>">
+
+<button type="submit" class="btn btn-blue">
+Update
+</button>
+</form>
+
+<form action="/assignment/delete/<%= assignment._id %>" method="POST" class="action-form" id="delete-form">
+
+<button type="submit" class="btn btn-red">
+Delete
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+<script src="/javascript/edit-task.js"></script>
+</html>

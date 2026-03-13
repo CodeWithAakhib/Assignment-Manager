@@ -1,0 +1,303 @@
+
+/* ── 1. RESET ─────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #dce8f5;        /* light blue-grey page background */
+  font-family: Arial, sans-serif;   /* clean sans-serif font */
+  font-size: 15px;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+
+/* ── 2. TOP NAV BAR ───────────────────────────── */
+#top-nav {
+  background-color: #1e53b2;        /* bright blue */
+  padding: 18px 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+#top-nav h1 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+
+/* ── 3. BUTTONS ───────────────────────────────── */
+
+/* Base button style shared by all buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 9px 18px;
+  border-radius: 6px;
+  white-space: nowrap;
+  /* Hover transition — slightly darkens the button */
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+/* Blue — used for Edit button */
+.btn-blue {
+  background-color: #1e53b2;
+  color: #ffffff;
+}
+.btn-blue:hover {
+  background-color: #163e8a;        /* darker blue on hover */
+  transform: translateY(-1px);
+}
+
+/* Green — used for Add and Mark as Complete buttons */
+.btn-green {
+  background-color: #4caf50;
+  color: #ffffff;
+}
+.btn-green:hover {
+  background-color: #388e3c;        /* darker green on hover */
+  transform: translateY(-1px);
+}
+
+/* Pill shape — used for the Add New Assignment button */
+.btn-pill {
+  border-radius: 20px;
+  padding: 9px 20px;
+}
+
+
+/* ── 4. DASHBOARD CONTAINER ───────────────────── */
+
+/* Centres the dashboard card on the page */
+#dashboard-container {
+  padding: 30px 16px 50px;
+}
+
+/* White outer card */
+#dashboard-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 8px;               /* rounded corners */
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.09); /* soft floating shadow */
+  overflow: hidden;                 /* clips blue header to 8px radius */
+}
+
+
+/* ── 5. BLUE HEADER BAR ───────────────────────── */
+#dashboard-header {
+  background-color: #1e53b2;        /* bright blue */
+  padding: 16px 22px;
+
+  /* Flexbox: icon+title on the left, button on the right */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Left side: user icon + "Your Dashboard" text */
+#header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#user-icon {
+  width: 22px;
+  height: 22px;
+  color: #ffffff;                   /* SVG stroke colour */
+  flex-shrink: 0;
+}
+
+#dashboard-title {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+
+/* ── 6. DASHBOARD BODY ────────────────────────── */
+#dashboard-body {
+  padding: 18px 18px 22px;
+
+  /* Stack Pending section above Completed section */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+/* ── 7. TASK SECTIONS (Pending / Completed) ───── */
+
+/* Each section is its own inner card */
+.task-section {
+  background-color: #ffffff;
+  border: 1px solid #e0e8f5;
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+/* Completed section gets a very light grey-blue tint */
+.task-section--done {
+  background-color: #f6f8fc;
+}
+
+/* "Pending Tasks" and "Completed Tasks" headings */
+.section-title {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #1a1a2e;
+  margin-bottom: 10px;
+}
+
+
+/* ── 8. TASK LIST ─────────────────────────────── */
+
+/* Remove default list bullet points */
+#pending-list,
+#completed-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Single task row */
+.task-item {
+  /* Flexbox: left side and buttons on the same line */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 11px 0;
+  border-bottom: 1px solid #eaeef8;
+}
+.task-item:last-child  { border-bottom: none; padding-bottom: 0; }
+.task-item:first-child { padding-top: 4px; }
+
+/* Left side: arrow + task name + due date */
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ▶ CSS right-pointing triangle (matches screenshot arrow) */
+.task-arrow {
+  width: 0;
+  height: 0;
+  border-top:    5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left:   9px solid #1e53b2;    /* blue for pending */
+  flex-shrink: 0;
+}
+.task-arrow--green {
+  border-left-color: #4caf50;           /* green for completed */
+}
+
+/* Task name — bold */
+.task-name {
+  font-size: 0.88rem;
+  font-weight: bold;
+  color: #1a1a2e;
+}
+
+/* Due date — lighter grey colour */
+.task-date {
+  font-size: 0.80rem;
+  color: #6b7a99;                       /* slightly lighter grey */
+}
+
+/* Right side: Edit + Mark as Complete buttons */
+.task-buttons {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Completed task: struck-through name */
+.task-item--done .task-name {
+  color: #888888;
+  text-decoration: line-through;
+  font-weight: normal;
+}
+
+/* Empty list message */
+.empty-msg {
+  font-size: 0.83rem;
+  color: #aab2c8;
+  text-align: center;
+  padding: 12px 0;
+}
+
+
+/* ── 9. TOAST NOTIFICATION ────────────────────── */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  background-color: #1a2540;
+  color: #ffffff;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: bold;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  max-width: 300px;
+
+  /* Hidden by default — script.js adds class "show" */
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ── 10. RESPONSIVE ───────────────────────────── */
+@media (max-width: 560px) {
+  /* Stack header vertically on small screens */
+  #dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Stack task row items vertically */
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Full-width task buttons on small screens */
+  .task-buttons {
+    width: 100%;
+  }
+  .task-buttons .btn {
+    flex: 1;
+  }
+
+  #top-nav {
+    padding: 14px 18px;
+  }
+  #top-nav h1 {
+    font-size: 1.15rem;
+  }
+}

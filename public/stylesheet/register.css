@@ -1,0 +1,282 @@
+/* ===== Google Font Import ===== */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #eef0f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Header ===== */
+.header {
+    background-color: #2952b3;
+    padding: 20px 30px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.header h1 {
+    color: #ffffff;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* ===== Main Layout ===== */
+.main-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+}
+
+/* ===== Register Card ===== */
+.register-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 38px 40px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 6px 24px rgba(41, 82, 179, 0.12);
+    animation: fadeSlideUp 0.4s ease both;
+}
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Form Title ===== */
+.form-title {
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1c3a8a;
+    margin-bottom: 4px;
+}
+
+.form-subtitle {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #7a8aaa;
+    margin-bottom: 22px;
+}
+
+/* ===== Form Groups ===== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #2d3a55;
+    margin-bottom: 6px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.8px solid #d0d8ec;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: 'Nunito', sans-serif;
+    color: #2d3a55;
+    background-color: #f9faff;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #2952b3;
+    box-shadow: 0 0 0 3px rgba(41, 82, 179, 0.12);
+    background-color: #fff;
+}
+
+.form-group input.error-input {
+    border-color: #e03e3e;
+}
+
+/* ===== Password Wrapper ===== */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 44px;
+}
+
+.toggle-pw {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 2px 4px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.toggle-pw:hover {
+    opacity: 1;
+}
+
+/* ===== Password Strength ===== */
+.strength-bar-container {
+    height: 5px;
+    background: #e8ecf5;
+    border-radius: 4px;
+    margin-top: 7px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.strength-text {
+    font-size: 0.77rem;
+    font-weight: 700;
+    display: block;
+    margin-top: 3px;
+    min-height: 14px;
+}
+
+/* ===== Checkbox ===== */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 4px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #2952b3;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    font-size: 0.88rem;
+    color: #4a5570;
+    cursor: pointer;
+}
+
+/* ===== Links ===== */
+.link {
+    color: #2952b3;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* ===== Error / Success Messages ===== */
+.field-error {
+    display: block;
+    font-size: 0.78rem;
+    color: #e03e3e;
+    margin-top: 4px;
+    min-height: 14px;
+    font-weight: 600;
+}
+
+.error-msg, .success-msg {
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.error-msg {
+    background: #fdecea;
+    color: #c0392b;
+    border: 1.5px solid #f5c6c6;
+}
+
+.success-msg {
+    background: #eafaf1;
+    color: #1e7e47;
+    border: 1.5px solid #a9dfbf;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== Register Button ===== */
+.btn-register {
+    width: 100%;
+    padding: 13px;
+    background-color: #2952b3;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 16px;
+    transition: background-color 0.25s, transform 0.15s;
+    letter-spacing: 0.4px;
+}
+
+.btn-register:hover {
+    background-color: #1c3a8a;
+    transform: translateY(-1px);
+}
+
+.btn-register:active {
+    transform: translateY(0);
+}
+
+.btn-register:disabled {
+    background-color: #8fa5d5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== Login Link ===== */
+.login-link {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #7a8aaa;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 500px) {
+    .register-card {
+        padding: 28px 20px;
+    }
+
+    .header h1 {
+        font-size: 1.4rem;
+    }
+}
